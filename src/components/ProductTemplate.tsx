@@ -1,22 +1,86 @@
-import ProductTemplate from '../../components/ProductTemplate';
-import FAQ from '../../components/FAQ';
+import { motion } from 'motion/react';
+import { Link } from 'react-router-dom';
+import { useEffect } from 'react';
 
-export default function PiSau() {
+interface ProductTemplateProps {
+  name: string;
+  description: string;
+  category?: string;
+  price?: string;
+  link?: string;
+  image?: string;
+  previa?: string[];
+  previaLegenda?: string;
+}
+
+export default function ProductTemplate({ name, description, category, price, link, image, previa, previaLegenda = 'Por dentro' }: ProductTemplateProps) {
+
+  // Atualiza a aba do navegador com o nome do produto
+  useEffect(() => {
+    document.title = `${name} | Pitore`;
+  }, [name]);
+
   return (
-    <>
-      <ProductTemplate 
-        category="Liivro" 
-        name="PiSau"
-        image="/pisau.jpg"
-        description="Existe um estado de existência que você ainda não acessou. Uma harmonia que se encontra no PiSau." 
-        price="R$ 8" 
-        link="https://pay.kiwify.com.br/giILQS6" 
-        previa={['/pidin-1.jpg', '/pidin-2.jpg', '/pidin-3.jpg']}
-        previaLegenda="Por dentro de um liivro"
-      />
-      <div className="pb-20">
-        <FAQ />
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 1.2 }}
+      className="px-8 py-20 max-w-6xl mx-auto w-full"
+    >
+      <Link to="/butique" className="text-white/40 hover:text-white mb-24 inline-block text-[10px] uppercase tracking-[0.2em]">
+        &larr; Voltar para Butique
+      </Link>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-24 items-center">
+        <div>
+          <div className="flex items-center gap-3">
+            <div className="flex-1 min-w-0 aspect-[783/1250] bg-white/5 flex items-center justify-center border border-white/5 overflow-hidden">
+              {image ? (
+                <img src={image} alt={name} className="w-full h-full object-cover" />
+              ) : (
+                <span className="text-white/10 uppercase tracking-[0.3em] text-[10px]">Pitore Studio</span>
+              )}
+            </div>
+
+            {previa && (
+              <div className="flex flex-col gap-2 w-16 lg:w-20 xl:w-24 shrink-0">
+                {previa.map((src, i) => (
+                  <img key={src} src={src} alt={`Página de exemplo ${i + 1}`} className="w-full aspect-[9/16] object-cover" />
+                ))}
+              </div>
+            )}
+          </div>
+
+          {previa && (
+            <p className="mt-4 text-right text-white/40 text-[10px] uppercase tracking-[0.3em]">
+              {previaLegenda}
+            </p>
+          )}
+        </div>
+
+        <div className="flex flex-col">
+          {category && (
+            <span className="text-white/40 text-[10px] uppercase tracking-[0.3em] mb-2">
+              {category}
+            </span>
+          )}
+          <h1 className="text-6xl md:text-8xl font-light tracking-tighter mb-8">{name}</h1>
+          <p className="text-xl text-white/50 font-light leading-relaxed mb-8">{description}</p>
+
+          {price && <p className="text-2xl font-light mb-10">{price}</p>}
+
+          {link && (
+            <a
+              href={link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block text-center px-10 py-5 bg-white text-black text-[10px] font-bold tracking-[0.2em] uppercase hover:bg-white/90 transition-all w-full sm:w-max"
+            >
+              Adquirir
+            </a>
+          )}
+        </div>
       </div>
-    </>
+    </motion.div>
   );
 }
