@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 
 interface ProductTemplateProps {
   name: string;
@@ -27,14 +28,14 @@ export default function ProductTemplate({ name, description, category, price, li
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 1.2 }}
-      className="px-8 py-20 max-w-6xl mx-auto w-full"
+      className="px-8 py-6 md:py-10 max-w-6xl mx-auto w-full"
     >
-      <Link to="/butique" className="text-white/40 hover:text-white mb-24 inline-block text-[10px] uppercase tracking-[0.2em]">
+      <Link to="/butique" className="text-white/40 hover:text-white mb-8 inline-block text-[10px] uppercase tracking-[0.2em]">
         &larr; Voltar para Butique
       </Link>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-24 items-center">
-        <div>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24 items-center">
+        <div className="w-full mx-auto md:max-w-[calc(45vh+10rem)]">
           <div className="flex items-center gap-3">
             <div className="flex-1 min-w-0 aspect-[783/1250] bg-white/5 flex items-center justify-center border border-white/5 overflow-hidden">
               {image ? (
@@ -45,7 +46,7 @@ export default function ProductTemplate({ name, description, category, price, li
             </div>
 
             {previa && (
-              <div className={`grid gap-2 shrink-0 ${muitas ? 'grid-cols-2 w-[7.5rem] lg:w-[10.5rem] xl:w-[12.5rem]' : 'grid-cols-1 w-16 lg:w-20 xl:w-24'}`}>
+              <div className={`grid gap-2 shrink-0 ${muitas ? 'grid-cols-2 w-[7.5rem] lg:w-[9rem] xl:w-[11rem]' : 'grid-cols-1 w-16 lg:w-20 xl:w-24'}`}>
                 {previa.map((src, i) => (
                   <img key={src} src={src} alt={`Exemplo ${i + 1}`} onClick={() => setAberta(src)} className="w-full aspect-[9/16] object-cover cursor-zoom-in" />
                 ))}
@@ -84,10 +85,12 @@ export default function ProductTemplate({ name, description, category, price, li
         </div>
       </div>
 
-      {aberta && (
-        <div onClick={() => setAberta(null)} className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-6 cursor-zoom-out">
+      {/* A imagem ampliada vai direto para a tela, onde a pessoa estiver */}
+      {aberta && createPortal(
+        <div onClick={() => setAberta(null)} className="fixed inset-0 z-[9999] bg-black/90 flex items-center justify-center p-6 cursor-zoom-out">
           <img src={aberta} alt="Imagem ampliada" className="max-w-full max-h-full object-contain" />
-        </div>
+        </div>,
+        document.body
       )}
     </motion.div>
   );
