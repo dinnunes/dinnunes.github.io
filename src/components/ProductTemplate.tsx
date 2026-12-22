@@ -3,6 +3,9 @@ import { Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 
+// Imagens que aparecem em todos os liivros
+const PREVIA_PADRAO = ['/exemplo-1.jpg', '/exemplo-2.jpg', '/exemplo-3.jpg', '/exemplo-4.jpg', '/exemplo-5.jpg'];
+
 interface ProductTemplateProps {
   name: string;
   description: string;
@@ -14,7 +17,8 @@ interface ProductTemplateProps {
   previaLegenda?: string;
 }
 
-export default function ProductTemplate({ name, description, category, price, link, image, previa, previaLegenda = 'Por dentro' }: ProductTemplateProps) {
+export default function ProductTemplate({ name, description, category, price, link, image, previa: previaPropria, previaLegenda = 'Por dentro de alguns liivros' }: ProductTemplateProps) {
+  const previa = previaPropria ?? (category === 'Liivro' ? PREVIA_PADRAO : undefined);
   const [aberta, setAberta] = useState<string | null>(null);
   const muitas = (previa?.length ?? 0) > 3;
 
