@@ -11,8 +11,8 @@ export default function PiSau() {
         description="Existe um estado de existência que você ainda não acessou. Uma harmonia que se encontra no PiSau." 
         price="R$ 8" 
         link="https://pay.kiwify.com.br/giILQS6" 
-        previa={['/pidin-1.jpg', '/pidin-2.jpg', '/pidin-3.jpg']}
-        previaLegenda="Por dentro de um liivro"
+        previa={['/exemplo-1.jpg', '/exemplo-2.jpg', '/exemplo-3.jpg', '/exemplo-4.jpg', '/exemplo-5.jpg']}
+        previaLegenda="Por dentro dos liivros"
       />
       <div className="pb-20">
         <FAQ />
