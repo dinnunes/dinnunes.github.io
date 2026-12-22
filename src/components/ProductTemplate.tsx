@@ -1,6 +1,6 @@
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 interface ProductTemplateProps {
   name: string;
@@ -14,6 +14,8 @@ interface ProductTemplateProps {
 }
 
 export default function ProductTemplate({ name, description, category, price, link, image, previa, previaLegenda = 'Por dentro' }: ProductTemplateProps) {
+  const [aberta, setAberta] = useState<string | null>(null);
+  const muitas = (previa?.length ?? 0) > 3;
 
   // Atualiza a aba do navegador com o nome do produto
   useEffect(() => {
@@ -36,16 +38,16 @@ export default function ProductTemplate({ name, description, category, price, li
           <div className="flex items-center gap-3">
             <div className="flex-1 min-w-0 aspect-[783/1250] bg-white/5 flex items-center justify-center border border-white/5 overflow-hidden">
               {image ? (
-                <img src={image} alt={name} className="w-full h-full object-cover" />
+                <img src={image} alt={name} onClick={() => setAberta(image)} className="w-full h-full object-cover cursor-zoom-in" />
               ) : (
                 <span className="text-white/10 uppercase tracking-[0.3em] text-[10px]">Pitore Studio</span>
               )}
             </div>
 
             {previa && (
-              <div className="flex flex-col gap-2 w-16 lg:w-20 xl:w-24 shrink-0">
+              <div className={`grid gap-2 shrink-0 ${muitas ? 'grid-cols-2 w-[7.5rem] lg:w-[10.5rem] xl:w-[12.5rem]' : 'grid-cols-1 w-16 lg:w-20 xl:w-24'}`}>
                 {previa.map((src, i) => (
-                  <img key={src} src={src} alt={`Página de exemplo ${i + 1}`} className="w-full aspect-[9/16] object-cover" />
+                  <img key={src} src={src} alt={`Exemplo ${i + 1}`} onClick={() => setAberta(src)} className="w-full aspect-[9/16] object-cover cursor-zoom-in" />
                 ))}
               </div>
             )}
@@ -81,6 +83,12 @@ export default function ProductTemplate({ name, description, category, price, li
           )}
         </div>
       </div>
+
+      {aberta && (
+        <div onClick={() => setAberta(null)} className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-6 cursor-zoom-out">
+          <img src={aberta} alt="Imagem ampliada" className="max-w-full max-h-full object-contain" />
+        </div>
+      )}
     </motion.div>
   );
 }
