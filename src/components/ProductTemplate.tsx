@@ -35,7 +35,7 @@ export default function ProductTemplate({ name, description, category, price, li
       </Link>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24 items-center">
-        <div className="w-full mx-auto md:max-w-[calc(45vh+10rem)]">
+        <div className="w-full mx-auto md:max-w-[calc(45vh+8rem)]">
           <div className="flex items-center gap-3">
             <div className="flex-1 min-w-0 aspect-[783/1250] bg-white/5 flex items-center justify-center border border-white/5 overflow-hidden">
               {image ? (
@@ -46,7 +46,7 @@ export default function ProductTemplate({ name, description, category, price, li
             </div>
 
             {previa && (
-              <div className={`grid gap-2 shrink-0 ${muitas ? 'grid-cols-2 w-[7.5rem] lg:w-[9rem] xl:w-[11rem]' : 'grid-cols-1 w-16 lg:w-20 xl:w-24'}`}>
+              <div className={`grid gap-2 shrink-0 ${muitas ? 'grid-cols-2 w-[5.5rem] lg:w-[6.5rem] xl:w-[7.5rem]' : 'grid-cols-1 w-12 lg:w-14 xl:w-16'}`}>
                 {previa.map((src, i) => (
                   <img key={src} src={src} alt={`Exemplo ${i + 1}`} onClick={() => setAberta(src)} className="w-full aspect-[9/16] object-cover cursor-zoom-in" />
                 ))}
