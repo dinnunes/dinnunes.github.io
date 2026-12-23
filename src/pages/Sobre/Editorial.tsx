@@ -22,7 +22,7 @@ export default function Editorial() {
     {
       id: "acustica",
       titulo: "Acústica",
-      descricao: "O som ambiente é a frequência da Pitore. Conteúdo em áudio pra audição atenta.",
+      descricao: "O som ambiente é a frequência da Pitore. Conteúdo em áudio para a audição atenta.",
       categorias: [
         { rotulo: "Fala", links: [
           { nome: "Telegram", url: "https://t.me/+K72-LcNG-D43ZDgx" }
@@ -34,7 +34,7 @@ export default function Editorial() {
       titulo: "Estética",
       descricao: "As colagens e a curadoria visual. Onde a pintura é interativa.",
       categorias: [
-        { rotulo: "Extração", links: [
+        { rotulo: "Inspiração", links: [
           { nome: "Pinterest", url: "https://br.pinterest.com/mvsnunes" }
         ]}
       ]
