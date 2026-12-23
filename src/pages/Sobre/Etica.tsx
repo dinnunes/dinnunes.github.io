@@ -5,8 +5,8 @@ export default function Etica() {
     <PageTemplate title="Ética">
       <div className="max-w-3xl space-y-10 mb-20">
         <p className="text-white/60 text-lg font-light leading-relaxed">
-          Nossos valores não são estáticos; são o movimento que dá ordem ao nosso obrar. 
-          Abaixo, os pilares que sustentam a essência da Pitore.
+          Nossos valores não são estáticos; são o movimento que dá ordem ao nosso work. 
+          Abaixo, os pilares que sustentam a essência da 'pitore'.
         </p>
 
         <div className="space-y-12">
@@ -25,7 +25,7 @@ export default function Etica() {
             <hr className="border-white/10 mb-8" />
             <h2 className="text-white/80 text-[10px] uppercase tracking-[0.3em] mb-4">Tempo</h2>
             <p className="text-white/50 font-light leading-relaxed">
-              Um recurso preciosíssimo. Gerir bem o tempo não é apenas produtividade, é investir em felicidade e presença.
+              Um recurso preciosíssimo. Gerir bem o tempo não é apenas produtividade, é investir em felicidade e presença. Estamos fluindo.
             </p>
           </section>
 
@@ -43,7 +43,7 @@ export default function Etica() {
             <hr className="border-white/10 mb-8" />
             <h2 className="text-white/80 text-[10px] uppercase tracking-[0.3em] mb-4">Sexy</h2>
             <p className="text-white/50 font-light leading-relaxed">
-              A celebração da vida e do sexy de maneira sutil, elegante e intrinsecamente humano.
+              Ops, o sexy de maneira sutil, elegante e intrinsecamente humano. 
             </p>
           </section>
 
@@ -52,7 +52,7 @@ export default function Etica() {
             <hr className="border-white/10 mb-8" />
             <h2 className="text-white/80 text-[10px] uppercase tracking-[0.3em] mb-4">Acessibilidade</h2>
             <p className="text-white/50 font-light leading-relaxed">
-              Somos todos diferentes e, por isso, iguais. Criamos experiências inclusivas onde todos podem habitar.
+              Somos todos diferentes e, por isso, iguais. Criamos experiências inclusivas onde todos podem habitar, o espaço é grandíssimo.
             </p>
           </section>
 
@@ -79,7 +79,7 @@ export default function Etica() {
             <hr className="border-white/10 mb-8" />
             <h2 className="text-white/80 text-[10px] uppercase tracking-[0.3em] mb-4">Luxo</h2>
             <p className="text-white/50 font-light leading-relaxed">
-              A trindade do nosso padrão: Qualidade impecável, conforto absoluto e a exclusividade do que é único.
+              A trindade sem padrão: qualidade impecável, conforto absoluto e a exclusividade do enigmático.
             </p>
           </section>
 
@@ -88,7 +88,7 @@ export default function Etica() {
             <hr className="border-white/10 mb-8" />
             <h2 className="text-white/80 text-[10px] uppercase tracking-[0.3em] mb-4">Privacidade</h2>
             <p className="text-white/50 font-light leading-relaxed">
-              Requisito absoluto. Um direito fundamental e inegociável de cada criaturinha que interage conosco.
+              Requisito absoluto. Um direito fundamental e inegociável de cada colega que interage conosco. Ou comigo.
             </p>
           </section>
 
