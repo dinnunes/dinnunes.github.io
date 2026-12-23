@@ -27,7 +27,7 @@ export default function Juridico() {
           <h2 className="text-white/80 text-sm uppercase tracking-[0.2em] mb-4">Propriedade Intelectual</h2>
           <p className="text-white/50 font-light leading-relaxed">
             Acreditamos na livre circulação do pensamento.<br/>
-            Todo o conteúdo deste site está licenciado sob a 
+            Quase todo conteúdo deste site está licenciado sob a 
             <a 
               href="https://creativecommons.org/licenses/by/4.0/?ref=chooser-v1" 
               target="_blank" 
